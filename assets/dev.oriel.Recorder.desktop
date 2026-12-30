@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Oriel Recorder
+Comment=Record your screen, microphone, and camera
+Exec=oriel-recorder
+TryExec=oriel-recorder
+Icon=dev.oriel.Recorder
+Terminal=false
+StartupNotify=true
+StartupWMClass=dev.oriel.Recorder
+Categories=AudioVideo;Video;Recorder;
+Keywords=Screen;Capture;Screencast;Webcam;Microphone;

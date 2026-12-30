@@ -1,0 +1,18 @@
+.{
+    .name = .oriel_recorder,
+    .version = "0.1.0",
+    .fingerprint = 0xa98261b3b08763e7,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        .zigatlas = .{
+            .url = "git+https://github.com/highercomve/zigatlas?ref=v0.3.0#6e7181cb476d7da67ff07ad5fe1fc28a988d38e5",
+            .hash = "zigatlas-0.3.0-zbV5q6ZIBABHTRXhFRKUfF-Cy_q_QRydD2CYBeDaFo2B",
+            .lazy = true,
+        },
+        .oriel = .{
+            .url = "git+https://github.com/highercomve/Oriel?ref=v0.23.5#2b6c314d5127541fdb4a5d2c42c92e063c5d78b3",
+            .hash = "oriel-0.23.5-K1NO5VbxCQGi72-1YrkiXadOUNDHpzSMK5jXYyjR9WH-",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "main.zig", "web", "assets", "camera-overlay.py", "audio-post.py", "run", "install-local" },
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+cd -- "$(dirname -- "$0")"
+if [ ! -x zig-out/bin/oriel-recorder ]; then
+    zig build -Doptimize=ReleaseFast
+fi
+export ORIEL_CAMERA_OVERLAY="$PWD/camera-overlay.py"
+exec ./zig-out/bin/oriel-recorder "$@"

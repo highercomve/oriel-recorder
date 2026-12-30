@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+cd -- "$(dirname -- "$0")"
+
+zig build -Doptimize=ReleaseFast
+prefix="$HOME/.local"
+data_home="${XDG_DATA_HOME:-$prefix/share}"
+app_id=dev.oriel.Recorder
+desktop="$data_home/applications/$app_id.desktop"
+binary="$prefix/bin/oriel-recorder"
+
+install -Dm755 zig-out/bin/oriel-recorder "$binary"
+
+# DeepFilterNet3 (MIT or Apache-2.0) removes background noise after a recording.
+filter="$prefix/lib/oriel-recorder/deep-filter"
+filter_sha=70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da
+if ! echo "$filter_sha  $filter" | sha256sum --check --status 2>/dev/null; then
+    download=$(mktemp)
+    trap 'rm -f "$download"' EXIT
+    curl -fL --progress-bar -o "$download" https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl
+    echo "$filter_sha  $download" | sha256sum --check --quiet
+    install -Dm755 "$download" "$filter"
+fi
+install -Dm644 "assets/$app_id.desktop" "$desktop"
+desktop-file-edit --set-key=Exec --set-value="\"$binary\"" "$desktop"
+desktop-file-edit --set-key=TryExec --set-value="$binary" "$desktop"
+desktop-file-validate "$desktop"
+
+for size in 32 64 128 256 512; do
+    theme_icon="$data_home/icons/hicolor/${size}x${size}/apps/$app_id.png"
+    mkdir -p "$(dirname -- "$theme_icon")"
+    magick assets/icon.png -resize "${size}x${size}" "$theme_icon"
+done
+
+if command -v update-desktop-database >/dev/null; then
+    update-desktop-database "$data_home/applications"
+fi
+if command -v gtk4-update-icon-cache >/dev/null; then
+    gtk4-update-icon-cache --ignore-theme-index "$data_home/icons/hicolor"
+fi
